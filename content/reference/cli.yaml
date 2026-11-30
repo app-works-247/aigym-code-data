@@ -53,11 +53,13 @@
   name: --allow-dangerously-skip-permissions
   syntax: --allow-dangerously-skip-permissions
   summary:
-    vi: Cho phép thêm bypassPermissions vào vòng lặp chuyển chế độ khi nhấn Shift+Tab.
-    en: Permits cycling into the bypassPermissions option during Shift+Tab mode changes.
+    vi: Thêm bypassPermissions vào vòng chuyển chế độ Shift+Tab nhưng không khởi động session ở chế độ
+      đó.
+    en: Makes bypassPermissions one of the Shift+Tab modes you can switch to, without the session starting
+      in it.
   docs: https://code.claude.com/docs/en/cli-reference
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   example: claude --permission-mode default --allow-dangerously-skip-permissions
   docs_hash: 3cc387db28b6
 - id: cli-allowedtools
@@ -790,13 +792,13 @@
   name: --restricted
   syntax: --restricted
   summary:
-    vi: Khởi chạy Claude Code ở chế độ giới hạn, tắt các công cụ chạy lệnh và chỉ cho phép truy cập tệp
-      trong thư mục làm việc.
-    en: Launches Claude Code in a restricted mode that disables command execution tools and limits file
-      access to working directories.
+    vi: 'Chạy chế độ giới hạn cho evaluation harness: bỏ WebFetch và công cụ chạy lệnh, chỉ cho công cụ
+      file làm việc trong thư mục làm việc.'
+    en: Starts a restricted mode for evaluation harnesses that removes WebFetch and command-running tools
+      and confines file tools.
   docs: https://code.claude.com/docs/en/cli-reference
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   example: claude --restricted -p "query"
   docs_hash: e231843ab96a
 - id: cli-resume

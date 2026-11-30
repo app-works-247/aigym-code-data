@@ -38,11 +38,13 @@
   name: /artifact-capabilities
   syntax: /artifact-capabilities
   summary:
-    vi: Tải tài liệu về các quyền hạn runtime và connector dùng cho artifact đã xuất bản.
-    en: Displays runtime capabilities and connectors available to published artifacts.
+    vi: Tải skill mô tả các khả năng runtime mà artifact đã xuất bản dùng được, như gọi connector hay
+      cho tải file.
+    en: Loads a skill describing which runtime capabilities, such as connectors or file downloads, published
+      artifacts can use.
   docs: https://code.claude.com/docs/en/commands
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   docs_hash: 52260fe1b1b9
 - id: commands-artifact-diagramming
   group: commands
@@ -108,7 +110,7 @@
     en: Detaches this session to keep running as a background agent, freeing the terminal; alias /bg.
   docs: https://code.claude.com/docs/en/commands
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   docs_hash: 034d91167f98
 - id: commands-batch
   group: commands
@@ -342,24 +344,26 @@
   name: /design-login
   syntax: /design-login
   summary:
-    vi: Xác thực tài khoản claude.ai để cấp quyền đồng bộ design system cho /design-sync.
-    en: Authenticates your claude.ai credentials to permit design-system integration for /design-sync.
+    vi: Đăng nhập tài khoản claude.ai để /design-sync dùng được site Claude Design bản riêng, site này
+      đóng cửa trước ngày 14/12/2026.
+    en: Signs in with your claude.ai account so /design-sync can reach the standalone Claude Design site,
+      which closes by December 14, 2026.
   docs: https://code.claude.com/docs/en/commands
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   docs_hash: b77dc82d5a36
 - id: commands-design-sync
   group: commands
   name: /design-sync
   syntax: /design-sync [hint]
   summary:
-    vi: Chuyển đổi và tải design system bằng React từ repo lên Claude Design để tạo giao diện khớp thực
-      tế.
-    en: Transforms and uploads your repository's React components to Claude Design for generating accurate
-      mockups.
+    vi: Xuất bản design system React trong repo lên claude.ai dưới dạng artifact Design System, có thể
+      kèm tên tùy chọn.
+    en: Uploads the React design system in your repo to claude.ai, where it becomes a Design System artifact;
+      a name is optional.
   docs: https://code.claude.com/docs/en/commands
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   docs_hash: c2b917e697fb
 - id: commands-desktop
   group: commands
@@ -426,7 +430,7 @@
     en: Saves the active chat history as plain text directly to a target file or via an interactive dialog.
   docs: https://code.claude.com/docs/en/commands
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   docs_hash: 910b75c4d99a
 - id: commands-fast
   group: commands
@@ -809,7 +813,7 @@
     en: Lets Pro, Max, and Ultra subscribers inspect and modify their privacy preferences.
   docs: https://code.claude.com/docs/en/commands
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   docs_hash: 4842256b4fcc
 - id: commands-radio
   group: commands
@@ -1192,11 +1196,11 @@
   name: /teleport
   syntax: /teleport
   summary:
-    vi: Kéo một cloud session, branch và hội thoại về terminal cục bộ thông qua giao diện chọn.
-    en: Imports a cloud session, branch, and chat history into the local terminal via an interactive picker.
+    vi: Kéo một cloud session về terminal này qua giao diện chọn rồi tải hội thoại; viết tắt /tp.
+    en: Pulls a cloud session into this terminal through a picker and loads its conversation; alias /tp.
   docs: https://code.claude.com/docs/en/commands
   verified_at: '2026-11-30'
-  reviewed: false
+  reviewed: true
   docs_hash: 5abfb89dca1b
 - id: commands-terminal-setup
   group: commands
