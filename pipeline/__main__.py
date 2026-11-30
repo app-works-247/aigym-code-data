@@ -220,6 +220,28 @@ def _cmd_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def _enrich_since(config: dict):
+    """ai.yaml enrich_since as a date (YAML already reads 2026-11-30 as one), or None."""
+    from datetime import date
+
+    value = config.get("enrich_since")
+    if value is None or isinstance(value, date):
+        return value
+    return date.fromisoformat(str(value))
+
+
+def _write_health(path: str | None, stats: dict) -> None:
+    """Write what needs a person's attention (empty file = healthy) for the workflow's last
+    step, which fails the run after the deploy so the owner gets GitHub's failure email."""
+    from pipeline import nightly
+
+    if not path:
+        return
+    problems = nightly.health_problems(stats)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text("".join(f"{p}\n" for p in problems), encoding="utf-8")
+
+
 def _require_env(name: str) -> str:
     value = os.environ.get(name)
     if not value:
@@ -300,9 +322,11 @@ def _cmd_nightly(args: argparse.Namespace) -> int:
         provider=provider,
         enrich_limit=args.enrich_limit,
         max_readme_chars=int(config["max_readme_chars"]),
+        enrich_since=_enrich_since(config),
         log=stderr_log,
         summaries_skipped=skipped,
     )
+    _write_health(args.health_file, stats)
     print(json.dumps(stats, ensure_ascii=False, sort_keys=True))
     return 0
 
@@ -322,10 +346,17 @@ def _cmd_enrich(args: argparse.Namespace) -> int:
     def log(message: str) -> None:
         stderr_log(message)
 
+    since = None if args.all else _enrich_since(config)
     stats = nightly.enrich_new(
-        lambda: db.connect(url), client, provider, args.limit, int(config["max_readme_chars"]), log
+        lambda: db.connect(url),
+        client,
+        provider,
+        args.limit,
+        int(config["max_readme_chars"]),
+        log,
+        since=since,
     )
-    stats.update(model=provider.model, ai_calls=provider.calls)
+    stats.update(nightly.ai_usage(provider))
     print(json.dumps(stats, sort_keys=True))
     return 0
 
@@ -422,7 +453,7 @@ def _cmd_enrich_trial(args: argparse.Namespace) -> int:
     from pipeline import db, enrich
     from pipeline.discover import stderr_log
     from pipeline.github import GitHubClient
-    from pipeline.llm import GeminiProvider
+    from pipeline.llm import make_provider
 
     config = enrich.load_config()
     with db.connect(_require_env("DATABASE_URL")) as conn:
@@ -451,14 +482,12 @@ def _cmd_enrich_trial(args: argparse.Namespace) -> int:
             if group and len(sample) < args.sample:
                 sample.append(group.pop())
 
-    providers = [
-        GeminiProvider(
-            _require_env("GEMINI_API_KEY"),
-            model,
-            min_interval=float(config.get("min_seconds_between_calls", 0)),
-        )
-        for model in args.models.split(",")
-    ]
+    providers = []
+    for spec in args.models.split(","):  # provider:model, e.g. anthropic:claude-haiku-5-5
+        kind, _, model = spec.partition(":")
+        if not model:
+            raise SystemExit(f"--models: write provider:model, got {spec!r}")
+        providers.append(make_provider({**config, "provider": kind, "model": model}, os.environ))
     seconds = {p.model: 0.0 for p in providers}
     client = GitHubClient(token=os.environ.get("GITHUB_TOKEN"))
     results = []
@@ -525,6 +554,7 @@ def _cmd_official(args: argparse.Namespace) -> int:
         log=stderr_log,
         summaries_skipped=skipped,
     )
+    _write_health(args.health_file, stats)
     print(json.dumps(stats, ensure_ascii=False, sort_keys=True))
     return 0
 
@@ -587,6 +617,7 @@ def build_parser() -> argparse.ArgumentParser:
     nig.add_argument("--no-discover", action="store_true", help="skip GitHub search")
     nig.add_argument("--classify-limit", type=int, default=500, help="new repos per night")
     nig.add_argument("--enrich-limit", type=int, default=150, help="summaries per night (0 = none)")
+    nig.add_argument("--health-file", help="write problems needing a person here (empty = ok)")
     nig.set_defaults(func=_cmd_nightly)
 
     rch = sub.add_parser("reference-check", help="compare content/reference with the docs")
@@ -605,14 +636,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     enr = sub.add_parser("enrich", help="write summaries for active repos that have none")
     enr.add_argument("--limit", type=int, default=50)
+    enr.add_argument("--all", action="store_true", help="ignore ai.yaml enrich_since (backlog)")
     enr.set_defaults(func=_cmd_enrich)
 
     off = sub.add_parser("official", help="news from official sources + full export (3-hourly)")
     off.add_argument("--out", required=True, help="export folder, e.g. site/v1")
+    off.add_argument("--health-file", help="write problems needing a person here (empty = ok)")
     off.set_defaults(func=_cmd_official)
 
     tri = sub.add_parser("enrich-trial", help="compare summary models on sample repos (JSON)")
-    tri.add_argument("--models", required=True, help="comma-separated exact model names")
+    tri.add_argument(
+        "--models",
+        required=True,
+        help="comma-separated provider:model, e.g. anthropic:claude-haiku-5-5",
+    )
     tri.add_argument("--sample", type=int, default=50)
     tri.add_argument("--seed", type=int, default=20261120)
     tri.add_argument("--out", required=True)

@@ -30,7 +30,9 @@ jobs:
 
       - name: Compare with the docs
         env:
-          # Drafts summaries for new items. Without it new items are listed, not drafted.
+          # Drafts summaries for new items (pipeline/ai.yaml chooses the provider). Without the
+          # key new items are listed, not drafted.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m pipeline docs-watch --report out/docs-watch.md
 

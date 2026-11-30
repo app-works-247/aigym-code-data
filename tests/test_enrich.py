@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline import enrich
+from pipeline import enrich, news, reference_draft
 from pipeline.github import GitHubClient, Response
-from pipeline.llm import GeminiProvider, LLMError
+from pipeline.llm import AnthropicProvider, GeminiProvider, LLMError, LLMUnavailable, to_json_schema
 
 README = """# Thing
 
@@ -123,7 +123,7 @@ class RulesTest(unittest.TestCase):
             path.write_text("version: 1\nprovider: gemini\nmodel: gemini-flash-latest\n")
             with self.assertRaises(ValueError):
                 enrich.load_config(path)
-        self.assertEqual(enrich.load_config()["provider"], "gemini")
+        self.assertEqual(enrich.load_config()["provider"], "anthropic")
 
 
 class CheckTest(unittest.TestCase):
@@ -243,6 +243,191 @@ class GeminiProviderTest(unittest.TestCase):
     def test_missing_key_is_refused(self):
         with self.assertRaises(LLMError):
             GeminiProvider("", "m")
+
+    def test_no_credit_or_bad_key_is_unavailable(self):
+        for status in (401, 402, 403):
+
+            def post(url, headers, body, status=status):
+                return status, {"error": {"message": "Your prepayment credits are depleted."}}
+
+            with self.subTest(status=status), self.assertRaises(LLMUnavailable):
+                GeminiProvider("k", "m", post=post, sleep=lambda s: None).generate_json(
+                    "s", "u", {}
+                )
+
+    def test_thinking_tokens_count_as_output(self):
+        def post(url, headers, body):
+            reply = self.reply(GOOD)
+            reply["usageMetadata"]["thoughtsTokenCount"] = 300
+            return 200, reply
+
+        p = GeminiProvider("k", "m", post=post, sleep=lambda s: None)
+        p.generate_json("s", "u", {})
+        self.assertEqual(p.output_tokens, 320)
+
+
+class JsonSchemaTest(unittest.TestCase):
+    def test_gemini_style_becomes_strict_json_schema(self):
+        out = to_json_schema(news.SCHEMA)
+        self.assertEqual(out["type"], "object")
+        self.assertFalse(out["additionalProperties"])
+        self.assertNotIn("propertyOrdering", out)
+        self.assertEqual(out["properties"]["importance"], {"type": "integer"})
+        self.assertEqual(out["properties"]["tags"]["items"]["type"], "string")
+        self.assertIn("enum", out["properties"]["tags"]["items"])
+        self.assertEqual(out["required"], news.SCHEMA["required"])
+
+    def test_nested_objects_are_closed_too(self):
+        item = to_json_schema(reference_draft.SCHEMA)["properties"]["items"]["items"]
+        self.assertEqual(item["type"], "object")
+        self.assertFalse(item["additionalProperties"])
+        self.assertNotIn("propertyOrdering", item)
+
+    def test_input_schema_is_not_changed(self):
+        before = json.dumps(enrich.SCHEMA, sort_keys=True)
+        to_json_schema(enrich.SCHEMA)
+        self.assertEqual(json.dumps(enrich.SCHEMA, sort_keys=True), before)
+
+
+class _Obj:
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+
+class FakeMessages:
+    def __init__(self, results):
+        self.results = list(results)
+        self.requests = []
+
+    def create(self, **kwargs):
+        self.requests.append(kwargs)
+        result = self.results.pop(0)
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+
+def claude_reply(obj=None, stop_reason="end_turn", text=None):
+    body = text if text is not None else json.dumps(obj)
+    return _Obj(
+        content=[_Obj(type="text", text=body)],
+        stop_reason=stop_reason,
+        usage=_Obj(input_tokens=1000, output_tokens=80),
+    )
+
+
+def api_error(cls, status, message):
+    import httpx2
+
+    request = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
+    response = httpx2.Response(status, request=request)
+    body = {"type": "error", "error": {"type": "x", "message": message}}
+    return cls(message, response=response, body=body)
+
+
+class AnthropicProviderTest(unittest.TestCase):
+    def provider(self, results, **kw):
+        messages = FakeMessages(results)
+        p = AnthropicProvider("", "claude-haiku-5-5", client=_Obj(messages=messages), **kw)
+        return p, messages
+
+    def test_parses_json_with_thinking_off_and_counts_tokens(self):
+        p, messages = self.provider([claude_reply(GOOD)])
+        self.assertEqual(p.generate_json("sys", "user", enrich.SCHEMA), GOOD)
+        req = messages.requests[0]
+        self.assertEqual(req["model"], "claude-haiku-5-5")
+        self.assertEqual(req["system"], "sys")
+        self.assertEqual(req["messages"], [{"role": "user", "content": "user"}])
+        self.assertEqual(req["thinking"], {"type": "disabled"})
+        self.assertEqual(req["output_config"]["effort"], "low")
+        fmt = req["output_config"]["format"]
+        self.assertEqual(fmt["type"], "json_schema")
+        self.assertEqual(fmt["schema"], to_json_schema(enrich.SCHEMA))
+        self.assertEqual((p.calls, p.input_tokens, p.output_tokens), (1, 1000, 80))
+        self.assertEqual(p.name, "anthropic")
+
+    def test_refusal_cut_off_and_bad_json_raise(self):
+        for reply in (
+            claude_reply(GOOD, stop_reason="refusal"),
+            claude_reply(GOOD, stop_reason="max_tokens"),
+            claude_reply(text="not json"),
+            claude_reply(text=""),
+        ):
+            p, _ = self.provider([reply])
+            with self.subTest(stop=reply.stop_reason), self.assertRaises(LLMError) as ctx:
+                p.generate_json("s", "u", {})
+            self.assertNotIsInstance(ctx.exception, LLMUnavailable)
+
+    def test_no_credit_spend_limit_or_bad_key_is_unavailable(self):
+        import anthropic
+
+        for err in (
+            api_error(anthropic.BadRequestError, 400, "Your credit balance is too low."),
+            api_error(anthropic.AuthenticationError, 401, "invalid x-api-key"),
+            api_error(anthropic.PermissionDeniedError, 403, "not allowed"),
+            api_error(anthropic.PaymentRequiredError, 402, "payment required"),
+            api_error(anthropic.EnforcedSpendLimitReachedError, 429, "spend limit"),
+        ):
+            p, _ = self.provider([err])
+            with self.subTest(err=type(err).__name__), self.assertRaises(LLMUnavailable):
+                p.generate_json("s", "u", {})
+
+    def test_other_api_errors_are_ordinary(self):
+        import anthropic
+
+        for err in (
+            api_error(anthropic.BadRequestError, 400, "schema too complex"),
+            api_error(anthropic.InternalServerError, 500, "overloaded"),
+        ):
+            p, _ = self.provider([err])
+            with self.subTest(err=type(err).__name__), self.assertRaises(LLMError) as ctx:
+                p.generate_json("s", "u", {})
+            self.assertNotIsInstance(ctx.exception, LLMUnavailable)
+
+    def test_paces_calls(self):
+        slept, clock = [], [100.0]
+        p, _ = self.provider(
+            [claude_reply(GOOD), claude_reply(GOOD)],
+            min_interval=1.5,
+            sleep=slept.append,
+            clock=lambda: clock[0],
+        )
+        p.generate_json("s", "u", {})
+        clock[0] += 0.5
+        p.generate_json("s", "u", {})
+        self.assertEqual(slept, [1.0])
+
+    def test_missing_key_is_refused(self):
+        with self.assertRaises(LLMError):
+            AnthropicProvider("", "m")
+
+    def test_make_provider_picks_anthropic(self):
+        from pipeline.llm import make_provider
+
+        p = make_provider(
+            {"provider": "anthropic", "model": "claude-haiku-5-5"}, {"ANTHROPIC_API_KEY": "k"}
+        )
+        self.assertIsInstance(p, AnthropicProvider)
+        self.assertEqual(p.model, "claude-haiku-5-5")
+
+    def test_enrich_does_not_retry_when_unavailable(self):
+        provider = FakeProvider([LLMUnavailable("Claude 402"), GOOD])
+        readme = enrich.Readme(sha="s", text="# x")
+        with self.assertRaises(LLMUnavailable):
+            enrich.enrich(
+                provider,
+                {"owner": "a", "name": "b", "description": "", "topics": [], "categories": []},
+                readme,
+                1000,
+            )
+        self.assertEqual(len(provider.prompts), 1)
+
+    def test_ai_yaml_is_valid_and_dates_enrich_since(self):
+        import datetime
+
+        config = enrich.load_config()
+        self.assertIn(config["provider"], ("anthropic", "gemini"))
+        self.assertIsInstance(config.get("enrich_since"), datetime.date)
 
 
 if __name__ == "__main__":

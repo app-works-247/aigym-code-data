@@ -32,10 +32,12 @@ jobs:
           # public repos, so no personal token is stored in this public repo.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          # Summaries (pipeline/ai.yaml). Without it the job skips summaries and does the rest.
+          # Summaries (pipeline/ai.yaml chooses the provider). Without the key the job skips
+          # summaries, does the rest, and the health step below turns the run red.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python -m pipeline official --out site/v1
+          python -m pipeline official --out site/v1 --health-file out/health.txt
 
       - name: Add Pages headers, privacy and support pages
         run: cp -R deploy/. site/
@@ -63,3 +65,14 @@ jobs:
             sleep 20
           done
           echo "Live meta.json does not show this run's data" && exit 1
+
+      # Last, so the data is deployed either way. A red run makes GitHub email the owner
+      # (2026-11-23..30: AI credit ran out and every run still looked green for a week).
+      - name: Check nothing needs a person
+        if: always()
+        run: |
+          if [ -s out/health.txt ]; then
+            while IFS= read -r line; do echo "::error::$line"; done < out/health.txt
+            exit 1
+          fi
+          echo "Healthy."

@@ -258,8 +258,11 @@ def records_for_export(conn, today: date) -> tuple[list[RepoRecord], list[str]]:
 NO_README = "none"  # repos.readme_sha for repos without a README: nothing to summarise
 
 
-def repos_to_enrich(conn, limit: int) -> list[dict]:
-    """Active repos with no summary yet, most stars first (they are seen first in the app)."""
+def repos_to_enrich(conn, limit: int, since: date | None = None) -> list[dict]:
+    """Active repos with no summary yet, most stars first (they are seen first in the app).
+
+    `since` (ai.yaml enrich_since) limits summaries to repos first seen on or after that day:
+    the owner chose on 2026-11-30 to summarise only new repos, not the older backlog."""
     rows = conn.execute(
         """
         SELECT r.id, r.owner, r.name, r.description, r.topics,
@@ -269,9 +272,10 @@ def repos_to_enrich(conn, limit: int) -> list[dict]:
         FROM repos r
         WHERE r.status = 'active' AND r.readme_sha IS DISTINCT FROM %s
           AND NOT EXISTS (SELECT 1 FROM repo_i18n i WHERE i.repo_id = r.id)
+          AND (%s::date IS NULL OR r.first_seen >= %s::date)
         ORDER BY r.stars DESC, r.id LIMIT %s
         """,
-        (ACTIVE_CONFIDENCE, NO_README, limit),
+        (ACTIVE_CONFIDENCE, NO_README, since, since, limit),
     ).fetchall()
     return [
         dict(id=i, owner=o, name=n, description=d, topics=list(t), categories=list(c))

@@ -1,14 +1,23 @@
-# Which AI model writes the Radar summaries (PLAN.md 6.6, owner decision 4: chosen after a
-# 50-repo trial). Change provider or model here; no code change needed.
-# Every summary stored in repo_i18n records the provider and the exact model that wrote it.
+# Which AI model writes the Radar summaries, news summaries and docs-watch drafts (PLAN.md 6.6,
+# owner decision 4). Change provider or model here; no code change needed.
+# Every summary stored records the provider and the exact model that wrote it.
+#
+# 2026-11-30: moved from Gemini 3.8 Flash (prepaid credit ran out on 2026-11-23) to Claude
+# Haiku 5.5, about $1 a month at today's volume. Set a monthly spend limit in the Claude
+# Console so a bug can never run up the bill.
 
 version: 1
 
-provider: gemini            # gemini (anthropic is added once a Claude key exists)
-model: gemini-3.8-flash     # exact model, never an alias like gemini-flash-latest
+provider: anthropic         # anthropic (ANTHROPIC_API_KEY) or gemini (GEMINI_API_KEY)
+model: claude-haiku-5-5     # exact model, never an alias like gemini-flash-latest
+
+# Radar summaries only for repos first seen on or after this day (owner decision 2026-11-30:
+# the 6,925 older repos without a summary keep their GitHub description). Remove the line, or
+# run `python -m pipeline enrich --all`, to summarise older repos too.
+enrich_since: 2026-11-30
 
 # README text sent to the model is cut to this many characters (about 8K tokens).
 max_readme_chars: 30000
 
-# Free tiers limit requests per minute; stay under it instead of hitting 429s.
-min_seconds_between_calls: 4
+# Stay under the provider's requests-per-minute limit instead of hitting 429s.
+min_seconds_between_calls: 1.5

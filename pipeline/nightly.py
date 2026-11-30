@@ -12,13 +12,14 @@ from __future__ import annotations
 import traceback
 from collections.abc import Callable
 from dataclasses import asdict
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from pipeline import classify, db, discover, enrich, export, news, refresh
 from pipeline import news_sources as ns
 from pipeline.classify import Match, Result
 from pipeline.github import GitHubClient, GitHubError
+from pipeline.llm import LLMUnavailable
 from pipeline.seeds import Seeds
 
 
@@ -90,11 +91,14 @@ def enrich_new(
     max_readme_chars: int,
     log: Callable[[str], None],
     give_up_after: int = 3,
+    since: date | None = None,
 ) -> dict:
-    """Summaries for active repos that have none. Each result is saved as soon as it exists."""
-    repos = in_transaction(connect, db.repos_to_enrich, limit)
+    """Summaries for active repos that have none (first seen on or after `since`, when set).
+    Each result is saved as soon as it exists."""
+    repos = in_transaction(connect, db.repos_to_enrich, limit, since)
     done = no_readme = failed = in_a_row = 0
     stopped = False
+    unavailable = None
     for repo in repos:
         name = f"{repo['owner']}/{repo['name']}"
         try:
@@ -109,6 +113,10 @@ def enrich_new(
             continue
         try:
             result = enrich.enrich(provider, repo, readme, max_readme_chars)
+        except LLMUnavailable as err:  # no credit or no key: nothing else will work tonight
+            stopped, unavailable = True, str(err)[:300]
+            log(f"enrich: AI unavailable, stopping: {unavailable}")
+            break
         except enrich.EnrichError as err:
             failed += 1
             in_a_row += 1
@@ -121,12 +129,15 @@ def enrich_new(
         in_a_row = 0
         in_transaction(connect, db.save_enrichment, repo["id"], result)
         done += 1
-    return {
+    stats = {
         "enriched": done,
         "enrich_failed": failed,
         "enrich_no_readme": no_readme,
         "enrich_stopped_early": stopped,
     }
+    if unavailable:
+        stats["ai_unavailable"] = unavailable
+    return stats
 
 
 def news_step(
@@ -163,12 +174,17 @@ def news_step(
     }
     summarised = title_only = failed = 0
     rejected: dict[str, list[str]] = {}
+    unavailable = None
     if provider is not None and summary_limit > 0:
         for nid, title, excerpt, dedup, tags in in_transaction(
             connect, news.pending, summary_limit
         ):
             try:
                 result = news.summarise(provider, title, "release" if dedup else "news", excerpt)
+            except LLMUnavailable as err:  # no credit or no key: the rest would fail the same
+                unavailable = str(err)[:300]
+                log(f"news: AI unavailable, stopping: {unavailable}")
+                break
             except Exception as err:  # quota or a bad answer: the item stays pending for later
                 failed += 1
                 log(f"news: {nid} not summarised: {err}")
@@ -184,7 +200,35 @@ def news_step(
     stats.update(news_summarised=summarised, news_title_only=title_only, news_summary_failed=failed)
     if rejected:  # kept in pipeline_runs.stats so a hand check can see why
         stats["news_rejected"] = rejected
+    if unavailable:
+        stats["ai_unavailable"] = unavailable
+    stats["news_stuck"] = in_transaction(connect, news.stuck_count, now)
     return stats
+
+
+def ai_usage(provider) -> dict:
+    """Calls and tokens of this run, kept in pipeline_runs.stats to follow the AI bill."""
+    if provider is None:
+        return {}
+    return {
+        "ai_model": f"{provider.name}:{provider.model}",
+        "ai_calls": getattr(provider, "calls", 0),
+        "ai_input_tokens": getattr(provider, "input_tokens", 0),
+        "ai_output_tokens": getattr(provider, "output_tokens", 0),
+    }
+
+
+def health_problems(stats: dict) -> list[str]:
+    """What a person must look at after a run that otherwise succeeded. The workflows turn
+    the run red when this is not empty, after the deploy, so GitHub emails the owner."""
+    problems = []
+    if stats.get("ai_unavailable"):
+        problems.append(f"AI provider unavailable: {stats['ai_unavailable']}")
+    if stats.get("summaries_skipped"):
+        problems.append(f"AI summaries skipped: {stats['summaries_skipped']}")
+    if stats.get("news_stuck"):
+        problems.append(f"{stats['news_stuck']} news items still unsummarised after 24 hours")
+    return problems
 
 
 def export_all(connect: Callable, out_dir: Path, now: datetime) -> dict:
@@ -218,6 +262,7 @@ def run_official(
         stats.update(news_step(connect, client, provider, now, log))
         stats.update(export_all(connect, out_dir, now))
         stats["github_requests"] = client.request_count
+        stats.update(ai_usage(provider))
         in_transaction(connect, db.finish_run, run_id, True, stats)
         return stats
     except Exception as err:
@@ -240,6 +285,7 @@ def run(
     provider=None,
     enrich_limit: int = 150,
     max_readme_chars: int = 30000,
+    enrich_since: date | None = None,
     do_news: bool = True,
     now: datetime | None = None,
     log: Callable[[str], None] = print,
@@ -280,17 +326,31 @@ def run(
         stats["snapshot_rows"] = in_transaction(connect, db.snapshot, now.date())
 
         if provider is not None and enrich_limit > 0:
-            stats.update(enrich_new(connect, client, provider, enrich_limit, max_readme_chars, log))
+            stats.update(
+                enrich_new(
+                    connect,
+                    client,
+                    provider,
+                    enrich_limit,
+                    max_readme_chars,
+                    log,
+                    since=enrich_since,
+                )
+            )
             log(f"enrich: {stats['enriched']} summaries")
 
         if do_news:
+            unavailable = stats.get("ai_unavailable")
             stats.update(news_step(connect, client, provider, now, log))
+            if unavailable and not stats.get("ai_unavailable"):
+                stats["ai_unavailable"] = unavailable  # found by enrich, keep it
             log(f"news: {stats['news_new']} new, {stats['news_summarised']} summarised")
 
         stats.update(export_all(connect, out_dir, now))
         log(f"export: {stats['exported']} repos, {stats['export_files']} files")
 
         stats["github_requests"] = client.request_count
+        stats.update(ai_usage(provider))
         in_transaction(connect, db.finish_run, run_id, True, stats)
         return stats
     except Exception as err:

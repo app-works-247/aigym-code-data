@@ -316,6 +316,16 @@ def record_runs(conn, runs: list[SourceRun], now: datetime) -> None:
             )
 
 
+def stuck_count(conn, now: datetime, hours: int = 24) -> int:
+    """Items still waiting for a summary `hours` after they were stored. The app never shows
+    a pending item, so any of these means news is not reaching users."""
+    row = conn.execute(
+        "SELECT count(*) FROM news_items WHERE status = 'pending' AND fetched_at < %s",
+        (now - timedelta(hours=hours),),
+    ).fetchone()
+    return int(row[0])
+
+
 def pending(conn, limit: int) -> list[tuple]:
     return conn.execute(
         """

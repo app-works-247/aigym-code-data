@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.github import GitHubClient, GitHubError, _q
-from pipeline.llm import LLMError, Provider
+from pipeline.llm import LLMError, LLMUnavailable, Provider
 
 AI_CONFIG_PATH = Path(__file__).parent / "ai.yaml"
 MAX_INSTALLS = 3
@@ -214,6 +214,8 @@ def enrich(provider: Provider, repo: dict, readme: Readme, max_chars: int) -> En
         try:
             summary, use_when = check(provider.generate_json(SYSTEM_PROMPT, user, SCHEMA))
             break
+        except LLMUnavailable:  # no credit or no key: retrying cannot help
+            raise
         except (EnrichError, LLMError) as err:
             last_error = err
     else:

@@ -179,7 +179,7 @@ class NightlyDatabaseTest(unittest.TestCase):
 
         return psycopg.connect(self.url)
 
-    def run_night(self, fake, now, out, provider=None):
+    def run_night(self, fake, now, out, provider=None, **kw):
         from pipeline import nightly
 
         opened = []
@@ -206,6 +206,7 @@ class NightlyDatabaseTest(unittest.TestCase):
                 provider=provider,
                 do_news=False,  # news has its own tests; never reach real sites from CI
                 log=lambda m: None,
+                **kw,
             )
         finally:
             # No connection may be left open: Neon would drop it while GitHub work runs.
@@ -327,6 +328,50 @@ class NightlyDatabaseTest(unittest.TestCase):
         with self.connect() as conn:
             self.assertEqual(conn.execute("SELECT status FROM pipeline_runs").fetchone()[0], "ok")
 
+    def test_ai_unavailable_stops_at_once_and_is_reported(self):
+        from pipeline import nightly
+        from pipeline.llm import LLMUnavailable
+        from tests.test_enrich import FakeProvider
+
+        repos = self.repos + [
+            make_repo(i, 400 + i, ["claude-code"], owner="acme", name=f"s{i}") for i in range(5, 8)
+        ]
+        trees = {f"acme/s{i}": ["skills/a/SKILL.md"] for i in range(5, 8)} | self.trees
+        readmes = {f"acme/{n}": "# x" for n in ["skills"] + [f"s{i}" for i in range(5, 8)]}
+        provider = FakeProvider([LLMUnavailable("Claude 400: credit balance too low")] * 5)
+        with tempfile.TemporaryDirectory() as tmp:
+            stats = self.run_night(
+                FakeGitHub(repos, trees, readmes=readmes), NOW, Path(tmp, "v1"), provider
+            )
+        self.assertEqual(len(provider.prompts), 1)  # no second call after "no credit"
+        self.assertEqual(stats["enriched"], 0)
+        self.assertIn("credit balance", stats["ai_unavailable"])
+        self.assertEqual(stats["ai_model"], "fake:fake-1")
+        self.assertEqual(stats["exported"], 4)  # the night still finished
+        self.assertEqual(len(nightly.health_problems(stats)), 1)
+        with self.connect() as conn:
+            row = conn.execute("SELECT status, stats->>'ai_unavailable' FROM pipeline_runs")
+            status, saved = row.fetchone()
+        self.assertEqual(status, "ok")
+        self.assertIn("credit balance", saved)
+
+    def test_enrich_since_skips_older_repos(self):
+        from tests.test_enrich import GOOD, FakeProvider
+
+        readme = "# Skills"
+        fake = FakeGitHub(self.repos, self.trees, readmes={"acme/skills": readme})
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp, "v1")
+            self.run_night(fake, NOW, out)  # stores the repos (first_seen = today)
+            with self.connect() as conn:
+                conn.execute("UPDATE repos SET first_seen = %s", (date(2026, 11, 1),))
+            provider = FakeProvider([GOOD])
+            old = self.run_night(fake, NOW, out, provider, enrich_since=date(2026, 11, 30))
+            new = self.run_night(fake, NOW, out, provider, enrich_since=date(2026, 11, 1))
+        self.assertEqual(old["enriched"], 0)
+        self.assertEqual(len(provider.prompts), 1)
+        self.assertEqual(new["enriched"], 1)
+
     def test_repo_without_readme_is_not_retried(self):
         from tests.test_enrich import FakeProvider
 
@@ -359,3 +404,50 @@ def _candidate(item: dict) -> dict:
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HealthTest(unittest.TestCase):
+    def test_healthy_run_has_no_problems(self):
+        from pipeline import nightly
+
+        self.assertEqual(nightly.health_problems({"enriched": 3, "news_stuck": 0}), [])
+
+    def test_each_problem_is_named(self):
+        from pipeline import nightly
+
+        problems = nightly.health_problems(
+            {
+                "ai_unavailable": "Claude 402: payment required",
+                "summaries_skipped": "ANTHROPIC_API_KEY is not set",
+                "news_stuck": 6,
+            }
+        )
+        self.assertEqual(len(problems), 3)
+        self.assertIn("6 news items", problems[2])
+
+    def test_cli_writes_an_empty_file_when_healthy(self):
+        from pipeline.__main__ import _write_health
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "out", "health.txt")
+            _write_health(str(path), {"news_stuck": 0})
+            self.assertEqual(path.read_text(), "")
+            _write_health(str(path), {"news_stuck": 2})
+            self.assertIn("2 news items", path.read_text())
+
+    def test_ai_usage_reads_provider_counters(self):
+        from pipeline import nightly
+
+        class P:
+            name, model, calls, input_tokens, output_tokens = "anthropic", "m", 2, 900, 70
+
+        self.assertEqual(nightly.ai_usage(None), {})
+        self.assertEqual(
+            nightly.ai_usage(P()),
+            {
+                "ai_model": "anthropic:m",
+                "ai_calls": 2,
+                "ai_input_tokens": 900,
+                "ai_output_tokens": 70,
+            },
+        )

@@ -50,7 +50,7 @@ python -m pipeline official --out site/v1   # official news + full export (every
 
 ## Nightly job
 
-`.github/workflows/nightly.yml` runs at 02:17 UTC (and by hand from the Actions tab): discover, classify new repos (500 a night at most), refresh every repo's numbers through GraphQL (100 per request), store the day's star snapshot, export `/v1` and deploy it to Cloudflare Pages at `aigym-code.pages.dev`, then checks the live `meta.json` shows the new run. Each run is logged in the `pipeline_runs` table. It needs three repository secrets: `DATABASE_URL` (role `pipeline_rw`), `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. GitHub calls use the workflow's own `GITHUB_TOKEN`.
+`.github/workflows/nightly.yml` runs at 02:17 UTC (and by hand from the Actions tab): discover, classify new repos (500 a night at most), refresh every repo's numbers through GraphQL (100 per request), store the day's star snapshot, export `/v1` and deploy it to Cloudflare Pages at `aigym-code.pages.dev`, then checks the live `meta.json` shows the new run. Each run is logged in the `pipeline_runs` table. It needs three repository secrets: `DATABASE_URL` (role `pipeline_rw`), `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, plus `ANTHROPIC_API_KEY` for summaries. GitHub calls use the workflow's own `GITHUB_TOKEN`. Radar summaries are written only for repos first seen on or after `enrich_since` in `pipeline/ai.yaml` (owner decision 2026-11-30); `python -m pipeline enrich --all --limit N` fills older repos by hand.
 
 No database connection is held open while waiting on GitHub: Neon's free plan suspends after 5 idle minutes and drops open connections, so every step opens a short connection of its own.
 
@@ -58,7 +58,11 @@ The Postgres test in `tests/test_migrate.py` runs only when `TEST_DATABASE_URL` 
 
 ## Official news job
 
-`.github/workflows/official.yml` runs every 3 hours (half past) and by hand: it reads the sources in `pipeline/sources.yaml`, stores what is new, asks Gemini (`pipeline/ai.yaml`, secret `GEMINI_API_KEY`) for vi/en titles and summaries of up to 30 items, then exports and deploys the whole site, since a Pages deploy replaces every file. A summary that fails the safety net is kept as title only. Both jobs share one concurrency group, so deploys never overlap. Why summaries were skipped or rejected is kept in `pipeline_runs.stats`.
+`.github/workflows/official.yml` runs every 3 hours (half past) and by hand: it reads the sources in `pipeline/sources.yaml`, stores what is new, asks Claude Haiku 5.5 (`pipeline/ai.yaml`, secret `ANTHROPIC_API_KEY`; Gemini is still supported there) for vi/en titles and summaries of up to 30 items, then exports and deploys the whole site, since a Pages deploy replaces every file. A summary that fails the safety net is kept as title only. Both jobs share one concurrency group, so deploys never overlap. Why summaries were skipped or rejected is kept in `pipeline_runs.stats`, with the run's AI calls and tokens (`ai_model`, `ai_calls`, `ai_input_tokens`, `ai_output_tokens`).
+
+## Health check
+
+Both data jobs write `out/health.txt` and fail their last step, after the deploy, when it is not empty, so GitHub emails the owner while the site still updates. It lists: the AI provider refusing every call (no credit, spend limit, bad key: the job stops calling at the first such answer), summaries skipped for a missing key, and news items still unsummarised 24 hours after they were stored. Added after 2026-11-23..30, when Gemini credit ran out and every run stayed green for a week. Keep a monthly spend limit on the Claude Console workspace.
 
 `/v1/status.json` is a Cloudflare Pages Function (`functions/`), tested with `node --test functions/status.test.mjs`.
 
