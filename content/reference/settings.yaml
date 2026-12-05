@@ -60,6 +60,18 @@
   reviewed: true
   scope: Managed
   docs_hash: 7a6ce813e3c1
+- id: settings-allowedadminconsoleorguuids
+  group: settings
+  name: allowedAdminConsoleOrgUUIDs
+  syntax: allowedAdminConsoleOrgUUIDs
+  summary:
+    vi: Giới hạn các tổ chức Enterprise Admin Console mà máy có thể chấp nhận cài đặt.
+    en: Limits which Enterprise Admin Console organizations' settings a machine will accept.
+  docs: https://code.claude.com/docs/en/settings-reference#allowedadminconsoleorguuids
+  verified_at: '2026-12-05'
+  reviewed: false
+  scope: Managed
+  docs_hash: a265d231173f
 - id: settings-allowedchannelplugins
   group: settings
   name: allowedChannelPlugins
@@ -240,6 +252,30 @@
   reviewed: true
   scope: Any file
   docs_hash: 638588262a2c
+- id: settings-attributionproject
+  group: settings
+  name: attributionProject
+  syntax: attributionProject
+  summary:
+    vi: Đặt Project trên claude.ai mà mức sử dụng của bạn được ghi nhận.
+    en: Sets the claude.ai Project that your usage gets reported under.
+  docs: https://code.claude.com/docs/en/settings-reference#attributionproject
+  verified_at: '2026-12-05'
+  reviewed: false
+  scope: Any file
+  docs_hash: 3c646cd5d965
+- id: settings-attributionprojectpolicy
+  group: settings
+  name: attributionProjectPolicy
+  syntax: attributionProjectPolicy
+  summary:
+    vi: Đặt Project mặc định mà tổ chức dùng để báo cáo mức sử dụng.
+    en: Sets the default Project your organization uses for usage reports.
+  docs: https://code.claude.com/docs/en/settings-reference#attributionprojectpolicy
+  verified_at: '2026-12-05'
+  reviewed: false
+  scope: Managed
+  docs_hash: 474567364cd2
 - id: settings-autocompactenabled
   group: settings
   name: autoCompactEnabled
@@ -808,6 +844,18 @@
   reviewed: true
   scope: Managed
   docs_hash: fc390dd7837f
+- id: settings-disabledirectmcpskills
+  group: settings
+  name: disableDirectMcpSkills
+  syntax: disableDirectMcpSkills
+  summary:
+    vi: Tắt các skill đến từ MCP server, ngoại trừ connector, đối với tổ chức của bạn.
+    en: Turns off skills that come from MCP servers, except connectors, for your organization.
+  docs: https://code.claude.com/docs/en/settings-reference#disabledirectmcpskills
+  verified_at: '2026-12-05'
+  reviewed: false
+  scope: Managed
+  docs_hash: 98d4cb78d615
 - id: settings-disabledmcpjsonservers
   group: settings
   name: disabledMcpjsonServers
@@ -880,6 +928,18 @@
   reviewed: true
   scope: Any file
   docs_hash: b8f40a5c222b
+- id: settings-disablewindowsbashcommandsplit
+  group: settings
+  name: disableWindowsBashCommandSplit
+  syntax: disableWindowsBashCommandSplit
+  summary:
+    vi: Trên Windows, ngăn Claude Code tách lệnh Bash dài thành nhiều đối số.
+    en: On Windows, prevents Claude Code from splitting long Bash commands into multiple arguments.
+  docs: https://code.claude.com/docs/en/settings-reference#disablewindowsbashcommandsplit
+  verified_at: '2026-12-05'
+  reviewed: false
+  scope: Managed
+  docs_hash: 149e0b3a8794
 - id: settings-disableworkflows
   group: settings
   name: disableWorkflows
@@ -988,6 +1048,20 @@
   reviewed: true
   scope: Any file
   docs_hash: 7d3578343e1c
+- id: settings-enforceanthropicsignin
+  group: settings
+  name: enforceAnthropicSignIn
+  syntax: enforceAnthropicSignIn
+  summary:
+    vi: Yêu cầu người dùng đăng nhập bằng tài khoản claude.ai hoặc đăng nhập Enterprise Admin Console
+      để dùng API của Anthropic.
+    en: Requires users to sign in with a claude.ai account or an Enterprise Admin Console login for Anthropic's
+      API.
+  docs: https://code.claude.com/docs/en/settings-reference#enforceanthropicsignin
+  verified_at: '2026-12-05'
+  reviewed: false
+  scope: Managed
+  docs_hash: 83b558dab893
 - id: settings-enforceavailablemodels
   group: settings
   name: enforceAvailableModels
@@ -2103,10 +2177,10 @@
     vi: Ngăn nhà phát triển mở lại các đường dẫn đọc mà tổ chức đã cấm.
     en: Prevents users from accessing read locations forbidden by organizational rule.
   docs: https://code.claude.com/docs/en/settings-reference#sandbox.filesystem.allowmanagedreadpathsonly
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-05'
+  reviewed: false
   scope: Managed
-  docs_hash: 23cf1f3b0bdb
+  docs_hash: 35d8a979312d
 - id: settings-sandbox-filesystem-allowread
   group: settings
   name: sandbox.filesystem.allowRead
