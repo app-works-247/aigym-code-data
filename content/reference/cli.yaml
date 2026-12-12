@@ -48,6 +48,20 @@
   reviewed: true
   example: claude --agents '{"reviewer":{"description":"Reviews code","prompt":"You are a code reviewer"}}'
   docs_hash: 98cb5e69cc40
+- id: cli-allow-account-switch
+  group: cli
+  name: --allow-account-switch
+  syntax: --allow-account-switch
+  summary:
+    vi: Cho phép claude -p tiếp tục phiên trên tài khoản claude.ai hiện tại khi phiên được bắt đầu bằng
+      tài khoản khác.
+    en: Lets claude -p resume or continue a session on the current claude.ai account when it was started
+      under another.
+  docs: https://code.claude.com/docs/en/cli-reference
+  verified_at: '2026-12-12'
+  reviewed: false
+  example: claude -p --continue --allow-account-switch "query"
+  docs_hash: 67734ee324de
 - id: cli-allow-dangerously-skip-permissions
   group: cli
   name: --allow-dangerously-skip-permissions
@@ -70,10 +84,10 @@
     vi: Chỉ định danh sách công cụ được phép chạy tự động mà không cần hỏi quyền.
     en: Specifies tools that can run automatically without prompting for authorization.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
-  example: '"Bash(git log *)" "Bash(git diff *)" "Read"'
-  docs_hash: fd8bc58f9ec8
+  verified_at: '2026-12-12'
+  reviewed: false
+  example: '"Bash(npm test)" "Read"'
+  docs_hash: c98b90601ac9
 - id: cli-append-subagent-system-prompt
   group: cli
   name: --append-subagent-system-prompt
@@ -154,10 +168,10 @@
     vi: Tắt tự nhận diện hook, skill, plugin và MCP server để khởi động nhanh hơn.
     en: Disables loading project configuration, hooks, plugins, and MCP servers for faster startup.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   example: claude --bare -p "query"
-  docs_hash: 8ba81b4fdfc6
+  docs_hash: 877e184f7941
 - id: cli-betas
   group: cli
   name: --betas
@@ -166,10 +180,10 @@
     vi: Bổ sung các header beta vào yêu cầu API khi dùng API key.
     en: Includes custom beta feature headers when dispatching API calls.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
-  example: claude --betas interleaved-thinking
-  docs_hash: 618f96574bd6
+  verified_at: '2026-12-12'
+  reviewed: false
+  example: claude -p "query" --betas context-1m-2025-08-07
+  docs_hash: 2af6c44dc398
 - id: cli-bg
   group: cli
   name: --bg
@@ -298,10 +312,10 @@
     vi: Mở ứng dụng Claude Desktop tại thư mục hiện tại mà không chạy trong terminal.
     en: Launches the Claude Desktop application in this directory without running in terminal.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   example: claude --desktop
-  docs_hash: 7467c33ddf7f
+  docs_hash: 9f1016bafcff
 - id: cli-disable-slash-commands
   group: cli
   name: --disable-slash-commands
@@ -823,10 +837,10 @@
     vi: Khởi động Claude Code và tắt toàn bộ tùy biến để hỗ trợ khắc phục sự cố cấu hình.
     en: Starts Claude Code with all customizations turned off to help debug broken configurations.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   example: claude --safe-mode
-  docs_hash: f742d7af85ec
+  docs_hash: 4a5504a83f90
 - id: cli-session-id
   group: cli
   name: --session-id
@@ -1318,10 +1332,10 @@
     vi: Xóa toàn bộ trạng thái cục bộ, lịch sử, log và cấu hình của một dự án.
     en: Erases all local state, history, logs, and configuration records for a project.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   example: claude purge ~/work/repo --dry-run
-  docs_hash: 9fbfa92b6067
+  docs_hash: e8e6115763ed
 - id: cli-claude-remote-control
   group: cli
   name: claude remote-control

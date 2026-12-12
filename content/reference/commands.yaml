@@ -43,9 +43,9 @@
     en: Loads a skill describing which runtime capabilities, such as connectors or file downloads, published
       artifacts can use.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-30'
-  reviewed: true
-  docs_hash: 52260fe1b1b9
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 4acadbed6c20
 - id: commands-artifact-diagramming
   group: commands
   name: /artifact-diagramming
@@ -54,9 +54,9 @@
     vi: Tải hướng dẫn tạo biểu đồ inline SVG tương thích giao diện sáng tối trong artifact.
     en: Loads guidance for creating clear, theme-compatible inline SVG diagrams.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: 164b085b7175
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 8609773a0c70
 - id: commands-artifacts
   group: commands
   name: /artifacts
@@ -167,6 +167,17 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: 80117f6d73d4
+- id: commands-changelog
+  group: commands
+  name: /changelog
+  syntax: /changelog
+  summary:
+    vi: Duyệt và tìm kiếm ghi chú phát hành của từng phiên bản Claude Code.
+    en: Lets you browse and search release notes for each Claude Code version.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 906794f9c68c
 - id: commands-chrome
   group: commands
   name: /chrome
@@ -181,14 +192,14 @@
 - id: commands-claude-api
   group: commands
   name: /claude-api
-  syntax: /claude-api [migrate|upgrade|api-version|managed-agents-onboard|managed-agents-secure|prompt-audit|cost-optimize|latency-optimize|build-eval|hillclimb|preserved-thinking-migration]
+  syntax: /claude-api [migrate|upgrade|api-version|managed-agents-onboard|managed-agents-secure|prompt-audit|harness-audit|cost-optimize|latency-optimize|build-eval|hillclimb|preserved-thinking-migration]
   summary:
     vi: Tải tài liệu tham khảo về Claude API và Managed Agents theo ngôn ngữ của dự án.
     en: Retrieves Claude API reference docs and implementation advice for your project.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: 2bb8fbee77ad
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 94707a4e3d21
 - id: commands-claude-in-chrome
   group: commands
   name: /claude-in-chrome
@@ -220,9 +231,9 @@
     vi: Soát lỗi logic trong diff hoặc PR, có tùy chọn tự sửa lỗi hoặc gửi nhận xét.
     en: Scans targeted code or diffs for bugs with optional automated fixing and PR posts.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: cfc91987a75a
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: c49c4e1d532c
 - id: commands-color
   group: commands
   name: /color
@@ -373,9 +384,9 @@
     vi: Chuyển tiếp session hiện tại sang ứng dụng Claude Code Desktop.
     en: Transfers your active session to the Claude Code Desktop application.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: c01cbab98868
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 759a86d53df8
 - id: commands-diff
   group: commands
   name: /diff
@@ -410,6 +421,19 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: b93818f314e9
+- id: commands-eval-builder
+  group: commands
+  name: /eval-builder
+  syntax: /eval-builder [question]
+  summary:
+    vi: Skill kiểm thử /code-review với các lỗi cũ của repo và điều chỉnh REVIEW.md, hoặc kiểm thử bộ
+      phân loại Claude Approvals tùy chỉnh.
+    en: Skill that tests /code-review against your repo's past bugs and tunes REVIEW.md, or tests a custom
+      Claude Approvals classifier.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 72d5131972fc
 - id: commands-exit
   group: commands
   name: /exit
@@ -473,9 +497,9 @@
     vi: Bật tắt giao diện rút gọn chỉ hiển thị prompt gần nhất, tóm tắt công cụ và câu trả lời cuối cùng.
     en: Toggles a minimal view that keeps just the latest prompt, a short tool summary and the final answer.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: c5eb3595cce9
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 9eee4d36cc60
 - id: commands-fork
   group: commands
   name: /fork
@@ -664,15 +688,15 @@
 - id: commands-mcp
   group: commands
   name: /mcp
-  syntax: /mcp [reconnect (<server>|all)|enable|disable [<server>|all]]
+  syntax: /mcp [(reconnect|enable|disable) (<server>|all)]
   summary:
     vi: Quản lý kết nối MCP server và xác thực OAuth thông qua giao diện tương tác hoặc các lệnh phụ trực
       tiếp.
     en: Manages MCP server connections and OAuth authentication via an interactive menu or direct subcommands.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: e0881fd6691a
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 3de4c4c7d430
 - id: commands-memory
   group: commands
   name: /memory
@@ -708,6 +732,17 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: 833c4f662280
+- id: commands-motion
+  group: commands
+  name: /motion
+  syntax: /motion [brief]
+  summary:
+    vi: Skill biến mô tả của bạn thành một hoạt ảnh mới dưới dạng artifact Claude Motion.
+    en: Skill that turns your brief into a new animation as a Claude Motion artifact.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 5f1337b15c8f
 - id: commands-output-style
   group: commands
   name: /output-style
@@ -850,17 +885,6 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: 85006b117791
-- id: commands-release-notes
-  group: commands
-  name: /release-notes
-  syntax: /release-notes
-  summary:
-    vi: Hiển thị changelog và ghi chú phát hành trong bản ghi thông qua bộ chọn phiên bản tương tác.
-    en: Displays release notes or changelogs in the transcript through an interactive version selector.
-  docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: 0221df52e6df
 - id: commands-reload-plugins
   group: commands
   name: /reload-plugins
@@ -1054,6 +1078,30 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: a0deb3cfe360
+- id: commands-ship
+  group: commands
+  name: /ship
+  syntax: /ship [level] [pr] [+bot]
+  summary:
+    vi: Skill commit và push công việc của bạn, mở pull request GitHub nếu cần, xem xét thay đổi, rồi
+      theo dõi PR để đẩy các bản sửa.
+    en: Skill that commits and pushes your work, opens a GitHub pull request if needed, reviews it, then
+      watches the PR to push fixes.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: bbcf39327f75
+- id: commands-ship-review
+  group: commands
+  name: /ship:review
+  syntax: /ship:review
+  summary:
+    vi: Chạy /code-review với tên khác.
+    en: Runs /code-review under another name.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 88492842c98e
 - id: commands-simplify
   group: commands
   name: /simplify
@@ -1349,6 +1397,17 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: ac104fd06921
+- id: commands-whiteboard
+  group: commands
+  name: /whiteboard
+  syntax: /whiteboard [brief]
+  summary:
+    vi: Skill biến mô tả của bạn thành một bảng trắng mới dưới dạng artifact Claude Whiteboards.
+    en: Skill that turns your brief into a new whiteboard as a Claude Whiteboards artifact.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 58a1e10cbf69
 - id: commands-workflow-authoring
   group: commands
   name: /workflow-authoring
