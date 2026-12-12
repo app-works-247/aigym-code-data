@@ -82,6 +82,17 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: 7c187efad2ad
+- id: hooks-interrupt
+  group: hooks
+  name: Interrupt
+  syntax: Interrupt
+  summary:
+    vi: Chạy khi một lần ngắt làm dừng lượt của cuộc hội thoại chính.
+    en: Runs when an interrupt stops the main conversation's turn.
+  docs: https://code.claude.com/docs/en/hooks
+  verified_at: '2026-12-12'
+  reviewed: false
+  docs_hash: 38a01e0c4948
 - id: hooks-messagedisplay
   group: hooks
   name: MessageDisplay

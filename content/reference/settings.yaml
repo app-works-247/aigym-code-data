@@ -240,6 +240,30 @@
   reviewed: true
   scope: Any file
   docs_hash: 638588262a2c
+- id: settings-attributionproject
+  group: settings
+  name: attributionProject
+  syntax: attributionProject
+  summary:
+    vi: Chỉ định Project trên claude.ai mà mức sử dụng của bạn được ghi nhận vào.
+    en: Names the claude.ai Project that your usage gets reported under.
+  docs: https://code.claude.com/docs/en/settings-reference#attributionproject
+  verified_at: '2026-12-12'
+  reviewed: false
+  scope: Any file
+  docs_hash: 3c646cd5d965
+- id: settings-attributionprojectpolicy
+  group: settings
+  name: attributionProjectPolicy
+  syntax: attributionProjectPolicy
+  summary:
+    vi: Đặt Project mặc định mà tổ chức dùng để báo cáo mức sử dụng.
+    en: Sets the default Project your organization uses when reporting usage.
+  docs: https://code.claude.com/docs/en/settings-reference#attributionprojectpolicy
+  verified_at: '2026-12-12'
+  reviewed: false
+  scope: Managed
+  docs_hash: 474567364cd2
 - id: settings-autocompactenabled
   group: settings
   name: autoCompactEnabled
@@ -651,6 +675,18 @@
   reviewed: true
   scope: Managed
   docs_hash: 438757c8b405
+- id: settings-desktopmcpserverslistscope
+  group: settings
+  name: desktopMcpServersListScope
+  syntax: desktopMcpServersListScope
+  summary:
+    vi: Chọn phạm vi áp dụng danh sách MCP server được quản lý cho các server thêm trong ứng dụng desktop.
+    en: Picks which scope the managed MCP server lists apply to for servers added in the desktop app.
+  docs: https://code.claude.com/docs/en/settings-reference#desktopmcpserverslistscope
+  verified_at: '2026-12-12'
+  reviewed: false
+  scope: Managed
+  docs_hash: 8a0145ddb4e3
 - id: settings-desktopsessioncleanupperioddays
   group: settings
   name: desktopSessionCleanupPeriodDays
@@ -808,6 +844,18 @@
   reviewed: true
   scope: Managed
   docs_hash: fc390dd7837f
+- id: settings-disabledirectmcpskills
+  group: settings
+  name: disableDirectMcpSkills
+  syntax: disableDirectMcpSkills
+  summary:
+    vi: Tắt các skill được cung cấp bởi MCP server, trừ connector, cho tổ chức của bạn.
+    en: Turns off skills exposed by MCP servers, except connectors, for your organization.
+  docs: https://code.claude.com/docs/en/settings-reference#disabledirectmcpskills
+  verified_at: '2026-12-12'
+  reviewed: false
+  scope: Managed
+  docs_hash: 98d4cb78d615
 - id: settings-disabledmcpjsonservers
   group: settings
   name: disabledMcpjsonServers
@@ -880,6 +928,18 @@
   reviewed: true
   scope: Any file
   docs_hash: b8f40a5c222b
+- id: settings-disablewindowsbashcommandsplit
+  group: settings
+  name: disableWindowsBashCommandSplit
+  syntax: disableWindowsBashCommandSplit
+  summary:
+    vi: Ngăn Claude Code tách lệnh Bash dài thành nhiều đối số trên Windows.
+    en: Stops Claude Code from splitting long Bash commands into multiple arguments on Windows.
+  docs: https://code.claude.com/docs/en/settings-reference#disablewindowsbashcommandsplit
+  verified_at: '2026-12-12'
+  reviewed: false
+  scope: Managed
+  docs_hash: 149e0b3a8794
 - id: settings-disableworkflows
   group: settings
   name: disableWorkflows
@@ -1959,10 +2019,10 @@
     vi: Ẩn hoặc che giấu các tệp và biến thông tin xác thực trong sandbox.
     en: Conceals or obfuscates secret variables and files within the sandbox.
   docs: https://code.claude.com/docs/en/settings-reference#sandbox.credentials
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   scope: Any file
-  docs_hash: 75e9f1302c7f
+  docs_hash: c0ef63d7b5e9
 - id: settings-sandbox-credentials-allowplaintextinject
   group: settings
   name: sandbox.credentials.allowPlaintextInject
@@ -1995,10 +2055,10 @@
     vi: Xóa hoặc che các biến môi trường cụ thể bên trong sandbox.
     en: Removes or masks selected environment variables in the sandboxed runtime.
   docs: https://code.claude.com/docs/en/settings-reference#sandbox.credentials.envvars
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   scope: Any file
-  docs_hash: 60b97527cd6d
+  docs_hash: 08c7517a8f51
 - id: settings-sandbox-credentials-files
   group: settings
   name: sandbox.credentials.files
@@ -2103,10 +2163,10 @@
     vi: Ngăn nhà phát triển mở lại các đường dẫn đọc mà tổ chức đã cấm.
     en: Prevents users from accessing read locations forbidden by organizational rule.
   docs: https://code.claude.com/docs/en/settings-reference#sandbox.filesystem.allowmanagedreadpathsonly
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   scope: Managed
-  docs_hash: 23cf1f3b0bdb
+  docs_hash: 35d8a979312d
 - id: settings-sandbox-filesystem-allowread
   group: settings
   name: sandbox.filesystem.allowRead
@@ -2115,10 +2175,10 @@
     vi: Mở lại quyền đọc cho các vị trí vốn bị chặn bởi denyRead.
     en: Restores read permissions for locations otherwise restricted by denyRead.
   docs: https://code.claude.com/docs/en/settings-reference#sandbox.filesystem.allowread
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   scope: Any file
-  docs_hash: c950f8174711
+  docs_hash: db7d8a4e957b
 - id: settings-sandbox-filesystem-allowwrite
   group: settings
   name: sandbox.filesystem.allowWrite
@@ -2656,10 +2716,10 @@
     vi: Ngừng tải các plugin kích hoạt từ tài khoản claude.ai và dừng tải thêm plugin mới.
     en: Prevents pulling existing plugins from claude.ai and halts fetching newer ones.
   docs: https://code.claude.com/docs/en/settings-reference#syncclaudeaiplugins
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   scope: User, local, or managed
-  docs_hash: fe4c80de6916
+  docs_hash: 8fcdddc9b82e
 - id: settings-syncclaudeaiskills
   group: settings
   name: syncClaudeAiSkills
@@ -2668,10 +2728,10 @@
     vi: Ngừng tải các skill kích hoạt từ tài khoản claude.ai và dừng tải thêm skill mới.
     en: Prevents pulling existing skills from claude.ai and halts fetching newer ones.
   docs: https://code.claude.com/docs/en/settings-reference#syncclaudeaiskills
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-12'
+  reviewed: false
   scope: User, local, or managed
-  docs_hash: eb01753d8ea7
+  docs_hash: 99bfbb257947
 - id: settings-syntaxhighlightingdisabled
   group: settings
   name: syntaxHighlightingDisabled
