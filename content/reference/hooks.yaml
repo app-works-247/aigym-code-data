@@ -82,6 +82,17 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: 7c187efad2ad
+- id: hooks-interrupt
+  group: hooks
+  name: Interrupt
+  syntax: Interrupt
+  summary:
+    vi: Chạy khi người dùng dừng lượt hội thoại chính giữa chừng.
+    en: Fires when the user stops the main conversation's turn partway through.
+  docs: https://code.claude.com/docs/en/hooks
+  verified_at: '2026-12-15'
+  reviewed: false
+  docs_hash: 38a01e0c4948
 - id: hooks-messagedisplay
   group: hooks
   name: MessageDisplay
