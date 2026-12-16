@@ -58,10 +58,10 @@
     en: Lets claude -p resume or continue a session on the current claude.ai account when it was started
       under another.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-12-15'
+  verified_at: '2026-12-16'
   reviewed: false
   example: claude -p --continue --allow-account-switch "query"
-  docs_hash: 67734ee324de
+  docs_hash: c9c3ece7f980
 - id: cli-allow-dangerously-skip-permissions
   group: cli
   name: --allow-dangerously-skip-permissions

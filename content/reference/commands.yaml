@@ -145,6 +145,19 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: befe24fc2aa3
+- id: commands-buddy
+  group: commands
+  name: /buddy
+  syntax: /buddy
+  summary:
+    vi: Ấp hoặc chọn một thú cưng ảo hiển thị cạnh ô nhập tin nhắn trong khoảng thời gian giới hạn, từ
+      15/12 đến 3/1 UTC.
+    en: Hatches or selects a virtual pet that appears beside the message box during a limited window,
+      Dec 15 to Jan 3 UTC.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-16'
+  reviewed: false
+  docs_hash: 135e3a2719ef
 - id: commands-bug
   group: commands
   name: /bug
@@ -225,15 +238,15 @@
 - id: commands-code-review
   group: commands
   name: /code-review
-  syntax: /code-review [low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--max-findings n|all|default]
-    [pr#|branch|path]
+  syntax: /code-review [low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing]
+    [--max-findings n|all|default] [pr#|branch|path]
   summary:
     vi: Soát lỗi logic trong diff hoặc PR, có tùy chọn tự sửa lỗi hoặc gửi nhận xét.
     en: Scans targeted code or diffs for bugs with optional automated fixing and PR posts.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-12-15'
+  verified_at: '2026-12-16'
   reviewed: false
-  docs_hash: c49c4e1d532c
+  docs_hash: 557deb0132dc
 - id: commands-color
   group: commands
   name: /color
@@ -776,9 +789,9 @@
     en: Enters plan mode directly from the prompt, optionally accepting an initial task description to
       begin immediately.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: c8fc869b4a8c
+  verified_at: '2026-12-16'
+  reviewed: false
+  docs_hash: b00e7287957c
 - id: commands-plugin
   group: commands
   name: /plugin
@@ -955,15 +968,15 @@
 - id: commands-review
   group: commands
   name: /review
-  syntax: /review [low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--max-findings n|all|default]
-    [pr#|branch|path]
+  syntax: /review [low|medium|high|xhigh|max|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing]
+    [--max-findings n|all|default] [pr#|branch|path]
   summary:
     vi: Đánh giá diff hiện tại hoặc theo số PR, nhánh, đường dẫn tệp được chỉ định.
     en: Reviews the current diff, a specified pull request, branch, or file path.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: 8b82ad4c05e6
+  verified_at: '2026-12-16'
+  reviewed: false
+  docs_hash: 241be8b6bc5c
 - id: commands-rewind
   group: commands
   name: /rewind
@@ -1215,9 +1228,9 @@
     en: Selects up to five admin-defined tags for the current session's usage, or lists them when run
       alone.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-12-15'
+  verified_at: '2026-12-16'
   reviewed: false
-  docs_hash: e4af39b33567
+  docs_hash: 575aff00a0f4
 - id: commands-tasks
   group: commands
   name: /tasks
