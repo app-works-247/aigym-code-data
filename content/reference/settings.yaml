@@ -912,10 +912,10 @@
     vi: Tắt tính năng Remote Control ở mọi vị trí có thể khởi chạy.
     en: Suppresses Remote Control initialization across every launch point.
   docs: https://code.claude.com/docs/en/settings-reference#disableremotecontrol
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-19'
+  reviewed: false
   scope: Any file
-  docs_hash: f64abb167011
+  docs_hash: ae3e1662015c
 - id: settings-disableremotepreviewscripts
   group: settings
   name: disableRemotePreviewScripts
@@ -1178,10 +1178,10 @@
     vi: Kiểm soát việc Claude có xếp hàng các bản nháp phản hồi để bạn xem lại không.
     en: Determines if Claude stages draft feedback for user inspection.
   docs: https://code.claude.com/docs/en/settings-reference#feedbackdrafts
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-19'
+  reviewed: false
   scope: User or managed
-  docs_hash: 8a435a595b00
+  docs_hash: ec88d0515f9c
 - id: settings-feedbacksurveyrate
   group: settings
   name: feedbackSurveyRate
@@ -2457,6 +2457,18 @@
   reviewed: true
   scope: Any file
   docs_hash: 2614b22a8582
+- id: settings-shownotificationpreviews
+  group: settings
+  name: showNotificationPreviews
+  syntax: showNotificationPreviews
+  summary:
+    vi: Đặt việc thông báo trên desktop có hiển thị bản xem trước nội dung hội thoại hay không.
+    en: Sets whether desktop notifications show a preview of the conversation.
+  docs: https://code.claude.com/docs/en/settings-reference#shownotificationpreviews
+  verified_at: '2026-12-19'
+  reviewed: false
+  scope: Global config
+  docs_hash: 501d1b98a133
 - id: settings-showthinkingsummaries
   group: settings
   name: showThinkingSummaries
