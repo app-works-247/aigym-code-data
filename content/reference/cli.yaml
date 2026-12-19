@@ -577,10 +577,10 @@
     vi: Tải các MCP server từ file JSON hoặc chuỗi JSON được chỉ định.
     en: Loads MCP servers from provided JSON configuration files or raw JSON strings.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-19'
+  reviewed: false
   example: claude --mcp-config ./mcp.json
-  docs_hash: ab2fd24ddca5
+  docs_hash: 86804f8c24a3
 - id: cli-metadata
   group: cli
   name: --metadata
@@ -1356,10 +1356,10 @@
     vi: Khởi động lại một session chạy ngầm đang chạy hoặc đã dừng mà vẫn giữ hội thoại.
     en: Relaunches an active or inactive background session while preserving its conversation history.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-19'
+  reviewed: false
   example: claude respawn 7c5dcf5d
-  docs_hash: 737bd9e7ff9c
+  docs_hash: 4628bb16d85e
 - id: cli-claude-rm-id
   group: cli
   name: claude rm <id>
@@ -1372,6 +1372,20 @@
   reviewed: true
   example: claude rm 7c5dcf5d
   docs_hash: 6223bd9435c0
+- id: cli-claude-self-hosted-agent-proxy
+  group: cli
+  name: claude self-hosted-agent-proxy
+  syntax: claude self-hosted-agent-proxy
+  summary:
+    vi: Chạy Agent Proxy tự host, thêm thông tin xác thực đã lưu vào yêu cầu từ session, kèm các lệnh
+      run, download, status và doctor.
+    en: Runs a self-hosted Agent Proxy that adds saved credentials to session requests, with run, download,
+      status and doctor subcommands.
+  docs: https://code.claude.com/docs/en/cli-reference
+  verified_at: '2026-12-19'
+  reviewed: false
+  example: claude self-hosted-agent-proxy status
+  docs_hash: d25946709fa8
 - id: cli-claude-self-hosted-runner
   group: cli
   name: claude self-hosted-runner
