@@ -19,9 +19,9 @@
     vi: Bật hoặc tắt model advisor thứ hai để nhận hướng dẫn trong các bước quan trọng.
     en: Controls a secondary advisor model to obtain guidance during complex steps.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: 0f5a3541ded0
+  verified_at: '2026-12-26'
+  reviewed: false
+  docs_hash: ee30290b922d
 - id: commands-agents
   group: commands
   name: /agents
@@ -123,6 +123,17 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: 7b399f75449c
+- id: commands-big-bets
+  group: commands
+  name: /big-bets
+  syntax: /big-bets [area or idea]
+  summary:
+    vi: Bắt đầu phiên cloud để tìm công việc có thể mang lại hoặc tiết kiệm nhiều tiền nhất.
+    en: Starts a cloud session to find work that could bring in or save the most money.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-26'
+  reviewed: false
+  docs_hash: 97f9ce5a9cfd
 - id: commands-branch
   group: commands
   name: /branch
@@ -142,9 +153,9 @@
     vi: Hỏi phụ một câu bên lề mà không ghi thêm vào lịch sử hội thoại của session.
     en: Asks a temporary query without recording it in the ongoing conversation history.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: befe24fc2aa3
+  verified_at: '2026-12-26'
+  reviewed: false
+  docs_hash: 1af710a7a1a2
 - id: commands-buddy
   group: commands
   name: /buddy
@@ -363,19 +374,6 @@
   verified_at: '2026-11-20'
   reviewed: true
   docs_hash: 74dd2ba1dc29
-- id: commands-design-login
-  group: commands
-  name: /design-login
-  syntax: /design-login
-  summary:
-    vi: Đăng nhập tài khoản claude.ai để /design-sync dùng được site Claude Design bản riêng, site này
-      đóng cửa trước ngày 14/12/2026.
-    en: Signs in with your claude.ai account so /design-sync can reach the standalone Claude Design site,
-      which closes by December 14, 2026.
-  docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-12-15'
-  reviewed: false
-  docs_hash: 4dc6473d4b2b
 - id: commands-design-sync
   group: commands
   name: /design-sync
@@ -397,9 +395,9 @@
     vi: Chuyển tiếp session hiện tại sang ứng dụng Claude Code Desktop.
     en: Transfers your active session to the Claude Code Desktop application.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-12-15'
+  verified_at: '2026-12-26'
   reviewed: false
-  docs_hash: 759a86d53df8
+  docs_hash: c0eeb6d15b83
 - id: commands-diff
   group: commands
   name: /diff
@@ -488,9 +486,9 @@
     vi: Gửi phản hồi về Claude Code, mở hộp thoại báo cáo hoặc quản lý danh sách bản nháp có sẵn.
     en: Submits feedback about Claude Code, opening a report dialog or letting you review queued drafts.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: 8d8795db7591
+  verified_at: '2026-12-26'
+  reviewed: false
+  docs_hash: 47e4019c559a
 - id: commands-fewer-permission-prompts
   group: commands
   name: /fewer-permission-prompts
@@ -532,9 +530,9 @@
     vi: Thiết lập mục tiêu để Claude thực hiện qua nhiều lượt, xem mục tiêu hiện tại hoặc hủy bỏ sớm.
     en: Defines an objective that Claude pursues across turns, shows the active target, or dismisses it.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: c7e3d024d7c6
+  verified_at: '2026-12-26'
+  reviewed: false
+  docs_hash: d1fc9ecc2262
 - id: commands-heapdump
   group: commands
   name: /heapdump
@@ -783,15 +781,15 @@
 - id: commands-plan
   group: commands
   name: /plan
-  syntax: /plan [description]
+  syntax: /plan [open|description]
   summary:
     vi: Vào chế độ lập kế hoạch từ prompt, có thể kèm mô tả tác vụ để bắt đầu ngay lập tức.
     en: Enters plan mode directly from the prompt, optionally accepting an initial task description to
       begin immediately.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-12-16'
+  verified_at: '2026-12-26'
   reviewed: false
-  docs_hash: b00e7287957c
+  docs_hash: 042bcb173843
 - id: commands-plugin
   group: commands
   name: /plugin
@@ -852,6 +850,17 @@
   verified_at: '2026-11-30'
   reviewed: true
   docs_hash: 4842256b4fcc
+- id: commands-project
+  group: commands
+  name: /project
+  syntax: /project [id|address|clear] [--save]
+  summary:
+    vi: Đặt Project claude.ai mà báo cáo sử dụng của phiên này được gán vào.
+    en: Sets the claude.ai Project that this session's usage reports are attributed to.
+  docs: https://code.claude.com/docs/en/commands
+  verified_at: '2026-12-26'
+  reviewed: false
+  docs_hash: 1059883ef9db
 - id: commands-radio
   group: commands
   name: /radio
@@ -939,9 +948,9 @@
     vi: Đổi tên phiên làm việc hiện tại hoặc tự động tạo tên dựa trên lịch sử hội thoại.
     en: Renames the current session or automatically generates a title from conversation history.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: 5770d45d117a
+  verified_at: '2026-12-26'
+  reviewed: false
+  docs_hash: 939dc886d34c
 - id: commands-restart
   group: commands
   name: /restart
@@ -1090,9 +1099,9 @@
     en: Commits and pushes your work, opens a GitHub pull request if needed, reviews the change, then
       fixes feedback and failing checks.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-12-15'
+  verified_at: '2026-12-26'
   reviewed: false
-  docs_hash: bbcf39327f75
+  docs_hash: bc7cef5c27ff
 - id: commands-ship-review
   group: commands
   name: /ship:review
@@ -1228,9 +1237,9 @@
     en: Selects up to five admin-defined tags for the current session's usage, or lists them when run
       alone.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-12-16'
+  verified_at: '2026-12-26'
   reviewed: false
-  docs_hash: 575aff00a0f4
+  docs_hash: 2afa3b439bc1
 - id: commands-tasks
   group: commands
   name: /tasks
@@ -1251,9 +1260,9 @@
       thiết lập nhanh.
     en: Analyzes the last 30 days of activity to create a markdown setup guide and share link for teammates.
   docs: https://code.claude.com/docs/en/commands
-  verified_at: '2026-11-20'
-  reviewed: true
-  docs_hash: 0d59f9c92e9a
+  verified_at: '2026-12-26'
+  reviewed: false
+  docs_hash: 36dc7ca0038a
 - id: commands-teleport
   group: commands
   name: /teleport

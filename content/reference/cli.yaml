@@ -20,10 +20,10 @@
     vi: Bật công cụ advisor phía server cho session bằng alias hoặc ID model cụ thể.
     en: Activates the server advisor feature for the session using a chosen model alias or identifier.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   example: claude --advisor opus
-  docs_hash: cbbc7e401ae9
+  docs_hash: 27002bfaf898
 - id: cli-agent
   group: cli
   name: --agent
@@ -276,10 +276,10 @@
     vi: Bỏ qua các yêu cầu xin quyền xác nhận trong suốt session.
     en: Bypasses all permission confirmations throughout the session.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   example: claude --dangerously-skip-permissions
-  docs_hash: cca1abd2bf50
+  docs_hash: 98861ca25d5c
 - id: cli-debug
   group: cli
   name: --debug
@@ -312,10 +312,10 @@
     vi: Mở ứng dụng Claude Desktop tại thư mục hiện tại mà không chạy trong terminal.
     en: Launches the Claude Desktop application in this directory without running in terminal.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-12-15'
+  verified_at: '2026-12-26'
   reviewed: false
   example: claude --desktop
-  docs_hash: 9f1016bafcff
+  docs_hash: 82215586aa6e
 - id: cli-disable-slash-commands
   group: cli
   name: --disable-slash-commands
@@ -577,10 +577,10 @@
     vi: Tải các MCP server từ file JSON hoặc chuỗi JSON được chỉ định.
     en: Loads MCP servers from provided JSON configuration files or raw JSON strings.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   example: claude --mcp-config ./mcp.json
-  docs_hash: ab2fd24ddca5
+  docs_hash: 86804f8c24a3
 - id: cli-metadata
   group: cli
   name: --metadata
@@ -797,10 +797,10 @@
     vi: Gửi lại các tin nhắn người dùng từ stdin ra stdout để xác nhận khi dùng stream-json.
     en: Echoes user input messages from stdin back onto stdout when using stream-json I/O.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   example: claude -p --input-format stream-json --output-format stream-json --verbose --replay-user-messages
-  docs_hash: d808986f7199
+  docs_hash: dec1b98bc098
 - id: cli-restricted
   group: cli
   name: --restricted
@@ -886,10 +886,10 @@
     en: Ignores existing MCP configurations from standard files or plugins and loads only the ones specified
       via --mcp-config.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   example: claude --strict-mcp-config --mcp-config ./mcp.json
-  docs_hash: 5cd019c68e5d
+  docs_hash: 568bc37ba9bf
 - id: cli-system-prompt
   group: cli
   name: --system-prompt
@@ -1356,10 +1356,10 @@
     vi: Khởi động lại một session chạy ngầm đang chạy hoặc đã dừng mà vẫn giữ hội thoại.
     en: Relaunches an active or inactive background session while preserving its conversation history.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   example: claude respawn 7c5dcf5d
-  docs_hash: 737bd9e7ff9c
+  docs_hash: 4628bb16d85e
 - id: cli-claude-rm-id
   group: cli
   name: claude rm <id>
@@ -1372,6 +1372,20 @@
   reviewed: true
   example: claude rm 7c5dcf5d
   docs_hash: 6223bd9435c0
+- id: cli-claude-self-hosted-agent-proxy
+  group: cli
+  name: claude self-hosted-agent-proxy
+  syntax: claude self-hosted-agent-proxy
+  summary:
+    vi: Chạy Agent Proxy tự lưu trữ, thêm thông tin xác thực đã lưu vào yêu cầu từ session. Chỉ dành cho
+      Linux.
+    en: Runs a self-hosted Agent Proxy that adds saved credentials to session requests, with run, download,
+      status and doctor subcommands. Linux only.
+  docs: https://code.claude.com/docs/en/cli-reference
+  verified_at: '2026-12-26'
+  reviewed: false
+  example: claude self-hosted-agent-proxy status
+  docs_hash: d25946709fa8
 - id: cli-claude-self-hosted-runner
   group: cli
   name: claude self-hosted-runner

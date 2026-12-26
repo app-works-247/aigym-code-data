@@ -8,10 +8,10 @@
     vi: Chọn model sẽ phản hồi mỗi khi Claude tham vấn công cụ advisor.
     en: Selects the model to use whenever Claude consults the advisor tool.
   docs: https://code.claude.com/docs/en/settings-reference#advisormodel
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   scope: Any file
-  docs_hash: bb33326ff253
+  docs_hash: 32c820ec1b2f
 - id: settings-agent
   group: settings
   name: agent
@@ -152,10 +152,22 @@
     vi: Chỉ chấp nhận các quy tắc phân quyền bắt nguồn từ cấu hình quản lý.
     en: Restricts valid permission rules to those defined in managed settings.
   docs: https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   scope: Managed
-  docs_hash: edadbf5b58d7
+  docs_hash: 5c5b0c0fa351
+- id: settings-allowmobilesimulatortoolsoutsidesandbox
+  group: settings
+  name: allowMobileSimulatorToolsOutsideSandbox
+  syntax: allowMobileSimulatorToolsOutsideSandbox
+  summary:
+    vi: Cho phép Claude dùng khung iOS Simulator trên desktop ngay cả khi cài đặt quản lý yêu cầu sandbox.
+    en: Lets Claude use the iOS Simulator pane on desktop even when managed settings require the sandbox.
+  docs: https://code.claude.com/docs/en/settings-reference#allowmobilesimulatortoolsoutsidesandbox
+  verified_at: '2026-12-26'
+  reviewed: false
+  scope: Managed
+  docs_hash: bc30f8f863b0
 - id: settings-alwaysthinkingenabled
   group: settings
   name: alwaysThinkingEnabled
@@ -417,10 +429,10 @@
     vi: Giới hạn danh sách model mà người dùng có thể chọn.
     en: Limits the selection of models that users can choose.
   docs: https://code.claude.com/docs/en/settings-reference#availablemodels
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   scope: Any file
-  docs_hash: cbc8d3993b2c
+  docs_hash: 344bc007c274
 - id: settings-availablemodelsmatch
   group: settings
   name: availableModelsMatch
@@ -912,10 +924,10 @@
     vi: Tắt tính năng Remote Control ở mọi vị trí có thể khởi chạy.
     en: Suppresses Remote Control initialization across every launch point.
   docs: https://code.claude.com/docs/en/settings-reference#disableremotecontrol
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   scope: Any file
-  docs_hash: f64abb167011
+  docs_hash: ae3e1662015c
 - id: settings-disableremotepreviewscripts
   group: settings
   name: disableRemotePreviewScripts
@@ -924,10 +936,10 @@
     vi: Tắt script trong file HTML được mở ở session SSH và WSL của ứng dụng desktop.
     en: Blocks scripts in HTML files people open during SSH or WSL sessions of the desktop app.
   docs: https://code.claude.com/docs/en/settings-reference#disableremotepreviewscripts
-  verified_at: '2026-11-30'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   scope: Managed
-  docs_hash: 24db3db1c8a0
+  docs_hash: 96c268368e0f
 - id: settings-disablesideloadflags
   group: settings
   name: disableSideloadFlags
@@ -1166,10 +1178,10 @@
     vi: Yêu cầu người dùng tự bật fast mode cho từng session riêng biệt.
     en: Forces users to manually activate fast mode for every new session.
   docs: https://code.claude.com/docs/en/settings-reference#fastmodepersessionoptin
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   scope: Any file
-  docs_hash: 3cbdb0f40dea
+  docs_hash: 1f8e07c80c69
 - id: settings-feedbackdrafts
   group: settings
   name: feedbackDrafts
@@ -1178,10 +1190,10 @@
     vi: Kiểm soát việc Claude có xếp hàng các bản nháp phản hồi để bạn xem lại không.
     en: Determines if Claude stages draft feedback for user inspection.
   docs: https://code.claude.com/docs/en/settings-reference#feedbackdrafts
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   scope: User or managed
-  docs_hash: 8a435a595b00
+  docs_hash: ec88d0515f9c
 - id: settings-feedbacksurveyrate
   group: settings
   name: feedbackSurveyRate
@@ -2229,6 +2241,18 @@
   reviewed: true
   scope: Any file
   docs_hash: 7b1ae87a393f
+- id: settings-sandbox-filesystem-ask
+  group: settings
+  name: sandbox.filesystem.ask
+  syntax: sandbox.filesystem.ask
+  summary:
+    vi: Liệt kê các đường dẫn cần bạn phê duyệt trước khi lệnh trong sandbox được dùng chúng.
+    en: Lists paths that require your approval before sandboxed commands can use them.
+  docs: https://code.claude.com/docs/en/settings-reference#sandbox.filesystem.ask
+  verified_at: '2026-12-26'
+  reviewed: false
+  scope: Any file
+  docs_hash: 1eed1c90f67c
 - id: settings-sandbox-filesystem-denyread
   group: settings
   name: sandbox.filesystem.denyRead
@@ -2457,6 +2481,18 @@
   reviewed: true
   scope: Any file
   docs_hash: 2614b22a8582
+- id: settings-shownotificationpreviews
+  group: settings
+  name: showNotificationPreviews
+  syntax: showNotificationPreviews
+  summary:
+    vi: Đặt việc thông báo trên máy tính có hiển thị bản xem trước của cuộc hội thoại hay không.
+    en: Sets whether desktop notifications show a preview of the conversation.
+  docs: https://code.claude.com/docs/en/settings-reference#shownotificationpreviews
+  verified_at: '2026-12-26'
+  reviewed: false
+  scope: Global config
+  docs_hash: 501d1b98a133
 - id: settings-showthinkingsummaries
   group: settings
   name: showThinkingSummaries
@@ -2526,10 +2562,10 @@
     en: Bypasses the initial notice displayed when manually enabling auto mode instead of relying on default
       settings.
   docs: https://code.claude.com/docs/en/settings-reference#skipautopermissionprompt
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2026-12-26'
+  reviewed: false
   scope: User or managed
-  docs_hash: 4346e38f2117
+  docs_hash: bf50c186e13f
 - id: settings-skipdangerousmodepermissionprompt
   group: settings
   name: skipDangerousModePermissionPrompt
