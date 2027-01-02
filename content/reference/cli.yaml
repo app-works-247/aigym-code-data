@@ -20,10 +20,10 @@
     vi: Bật công cụ advisor phía server cho session bằng alias hoặc ID model cụ thể.
     en: Activates the server advisor feature for the session using a chosen model alias or identifier.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --advisor opus
-  docs_hash: cbbc7e401ae9
+  docs_hash: 27002bfaf898
 - id: cli-agent
   group: cli
   name: --agent
@@ -44,10 +44,10 @@
     vi: Khai báo động các subagent tùy chỉnh thông qua chuỗi JSON hoặc đường dẫn tệp JSON.
     en: Passes custom subagent specifications dynamically using raw JSON or a JSON file path.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --agents '{"reviewer":{"description":"Reviews code","prompt":"You are a code reviewer"}}'
-  docs_hash: 98cb5e69cc40
+  docs_hash: 0be80cd1367e
 - id: cli-allow-account-switch
   group: cli
   name: --allow-account-switch
@@ -108,10 +108,10 @@
     vi: Đọc nội dung từ tệp để nối vào cuối system prompt của subagent khi chạy không tương tác.
     en: Reads text from a file to append to subagent system prompts during non-interactive runs.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude -p --append-subagent-system-prompt-file ./subagent-rules.txt "query"
-  docs_hash: 323ff1be30f3
+  docs_hash: bbb59b1ad3e8
 - id: cli-append-system-prompt
   group: cli
   name: --append-system-prompt
@@ -240,10 +240,10 @@
     vi: Khôi phục cuộc hội thoại gần nhất trong thư mục hiện tại.
     en: Restores the latest conversation found in the current working directory.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --continue
-  docs_hash: 0d3e68893008
+  docs_hash: d00be2977c7a
 - id: cli-correlation-id
   group: cli
   name: --correlation-id
@@ -276,10 +276,10 @@
     vi: Bỏ qua các yêu cầu xin quyền xác nhận trong suốt session.
     en: Bypasses all permission confirmations throughout the session.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --dangerously-skip-permissions
-  docs_hash: cca1abd2bf50
+  docs_hash: 98861ca25d5c
 - id: cli-debug
   group: cli
   name: --debug
@@ -312,10 +312,10 @@
     vi: Mở ứng dụng Claude Desktop tại thư mục hiện tại mà không chạy trong terminal.
     en: Launches the Claude Desktop application in this directory without running in terminal.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-12-15'
+  verified_at: '2027-01-02'
   reviewed: false
   example: claude --desktop
-  docs_hash: 9f1016bafcff
+  docs_hash: 82215586aa6e
 - id: cli-disable-slash-commands
   group: cli
   name: --disable-slash-commands
@@ -577,10 +577,10 @@
     vi: Tải các MCP server từ file JSON hoặc chuỗi JSON được chỉ định.
     en: Loads MCP servers from provided JSON configuration files or raw JSON strings.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --mcp-config ./mcp.json
-  docs_hash: ab2fd24ddca5
+  docs_hash: 86804f8c24a3
 - id: cli-metadata
   group: cli
   name: --metadata
@@ -638,10 +638,10 @@
     vi: Tắt lưu session vào ổ đĩa trong print mode để không thể resume sau này.
     en: Prevents print mode sessions from being saved to disk or resumed later.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude -p --no-session-persistence "query"
-  docs_hash: 61d92863eaf2
+  docs_hash: 91c22519f0ad
 - id: cli-output-format
   group: cli
   name: --output-format
@@ -662,10 +662,10 @@
     vi: Khởi động session với chế độ cấp quyền được chỉ định như auto, plan hoặc manual.
     en: Selects the initial permission handling mode for the session, such as auto, plan, or manual.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --permission-mode plan
-  docs_hash: 7d0cfa0e70fe
+  docs_hash: fd19f195b2d5
 - id: cli-permission-prompt-tool
   group: cli
   name: --permission-prompt-tool
@@ -687,10 +687,10 @@
     en: Configures how permission prompts are resolved in print mode, allowing host forwarding or denial
       via none.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude -p --permission-prompts none "query"
-  docs_hash: 5f7fd28ff8e2
+  docs_hash: e1f7bf57a6c7
 - id: cli-plugin-dir
   group: cli
   name: --plugin-dir
@@ -699,10 +699,10 @@
     vi: Tải plugin cho session này từ thư mục hoặc file zip.
     en: Loads one or more plugins for the session from directory paths or zip files.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --plugin-dir ./my-plugin
-  docs_hash: ff6f0ececaee
+  docs_hash: 0ba0677c8721
 - id: cli-plugin-url
   group: cli
   name: --plugin-url
@@ -797,10 +797,10 @@
     vi: Gửi lại các tin nhắn người dùng từ stdin ra stdout để xác nhận khi dùng stream-json.
     en: Echoes user input messages from stdin back onto stdout when using stream-json I/O.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude -p --input-format stream-json --output-format stream-json --verbose --replay-user-messages
-  docs_hash: d808986f7199
+  docs_hash: dec1b98bc098
 - id: cli-restricted
   group: cli
   name: --restricted
@@ -825,10 +825,10 @@
     en: Restores a prior session using its ID, name, or transcript path, or opens an interactive list
       to choose one.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --resume auth-refactor
-  docs_hash: a1e24c14dc89
+  docs_hash: 03c61ac1ec14
 - id: cli-safe-mode
   group: cli
   name: --safe-mode
@@ -886,10 +886,10 @@
     en: Ignores existing MCP configurations from standard files or plugins and loads only the ones specified
       via --mcp-config.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude --strict-mcp-config --mcp-config ./mcp.json
-  docs_hash: 5cd019c68e5d
+  docs_hash: 568bc37ba9bf
 - id: cli-system-prompt
   group: cli
   name: --system-prompt
@@ -1008,10 +1008,10 @@
     en: Launches Claude inside an isolated git worktree, optionally checked out from a pull request or
       merge request.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude -w feature-auth
-  docs_hash: ed037c6d894f
+  docs_hash: d65cc4394eb1
 - id: cli-claude
   group: cli
   name: claude
@@ -1356,10 +1356,10 @@
     vi: Khởi động lại một session chạy ngầm đang chạy hoặc đã dừng mà vẫn giữ hội thoại.
     en: Relaunches an active or inactive background session while preserving its conversation history.
   docs: https://code.claude.com/docs/en/cli-reference
-  verified_at: '2026-11-20'
-  reviewed: true
+  verified_at: '2027-01-02'
+  reviewed: false
   example: claude respawn 7c5dcf5d
-  docs_hash: 737bd9e7ff9c
+  docs_hash: 4628bb16d85e
 - id: cli-claude-rm-id
   group: cli
   name: claude rm <id>
@@ -1372,6 +1372,20 @@
   reviewed: true
   example: claude rm 7c5dcf5d
   docs_hash: 6223bd9435c0
+- id: cli-claude-self-hosted-agent-proxy
+  group: cli
+  name: claude self-hosted-agent-proxy
+  syntax: claude self-hosted-agent-proxy
+  summary:
+    vi: Chạy Agent Proxy tự lưu trữ để thêm thông tin xác thực đã lưu vào yêu cầu từ session, gồm các
+      lệnh run, download, status và doctor; chỉ hỗ trợ Linux.
+    en: Runs a self-hosted Agent Proxy that adds saved credentials to session requests, with run, download,
+      status and doctor subcommands, Linux only.
+  docs: https://code.claude.com/docs/en/cli-reference
+  verified_at: '2027-01-02'
+  reviewed: false
+  example: claude self-hosted-agent-proxy status
+  docs_hash: d25946709fa8
 - id: cli-claude-self-hosted-runner
   group: cli
   name: claude self-hosted-runner
